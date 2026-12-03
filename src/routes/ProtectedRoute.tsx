@@ -27,11 +27,16 @@ export default function ProtectedRoute({
         return <>{children}</>;
     }
 
-    console.log("user.role:", user.role);
+    // Validar roles del usuario
+    console.log("user.roles:", user.roles);
     console.log("roles requeridos:", roles);
 
-    const hasRole = roles.includes(
-        user.role?.toLowerCase() ?? ""
+    const userRoles: string[] = user.roles?.map(
+        (role) => role.toLowerCase()
+    ) ?? [];
+
+    const hasRole = roles.some((role) =>
+        userRoles.includes(role.toLowerCase())
     );
 
     if (!hasRole) {

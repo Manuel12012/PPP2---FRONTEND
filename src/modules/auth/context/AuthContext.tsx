@@ -12,7 +12,7 @@ type User = {
     id: number | string;
     name?: string;
     email?: string;
-    role?: string;
+    roles?: string[];
 };
 
 type AuthContextType = {
