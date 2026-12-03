@@ -24,18 +24,24 @@ export default function Login() {
         }));
     };
 
-    const handleSubmit = async (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+
         try {
             setLoading(true);
-            await loginRequest({ email: form.email, password: form.password });
 
-            const user = await loadUser(); // ya retorna el usuario
-            const roles = user?.roles ?? [];
+            await loginRequest({
+                email: form.email,
+                password: form.password,
+            });
 
-            if (roles.includes("admin")) {
+            const user = await loadUser();
+
+            const role = user?.role?.toLowerCase().trim();
+
+            if (role === "admin") {
                 navigate("/projects");
-            } else if (roles.includes("developer")) {
+            } else if (role === "developer") {
                 navigate("/projectsDeveloper");
             } else {
                 navigate("/unauthorized");
@@ -46,6 +52,7 @@ export default function Login() {
             setLoading(false);
         }
     };
+
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-50 relative overflow-hidden p-4">

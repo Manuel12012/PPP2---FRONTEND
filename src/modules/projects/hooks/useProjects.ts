@@ -7,17 +7,17 @@ import {
     getProjectById,
     getProjectReports
 } from "../../../api/projects.api";
-import type { Project } from "../types/project";
+import type { Project, ProjectPayload } from "../types/project";
 
 
 export const useProjects = () => {
 
     const [projects, setProjects] = useState<Project[]>([]);
     const [loading, setLoading] = useState(false);
-    const [error, setError] = useState(null);
-    const [project, setProject] = useState(null);
+    const [error, setError] = useState<string | null>(null);
+    const [project, setProject] = useState<Project | null>(null);
     const [report, setReports] = useState([])
-    
+
     const fetchProjects = async (search?: string) => {
         try {
             setLoading(true);
@@ -26,8 +26,8 @@ export const useProjects = () => {
             const data = await getProjects(search ? { search } : undefined);
 
             setProjects(data);
-        } catch (error) {
-            setError(error);
+        } catch (error: unknown) {
+            setError(error instanceof Error ? error.message : "Ocurrio un error inesperado");
         } finally {
             setLoading(false);
         }
@@ -42,29 +42,30 @@ export const useProjects = () => {
             setLoading(false);
         }
     };
-    const createProject = async (project) => {
+    const createProject = async (project: ProjectPayload) => {
         try {
             setLoading(true);
             setError(null);
 
             const data = await createProjectService(project);
             return data;
-        } catch (error) {
-            setError(error);
+        } catch (error: unknown) {
+            setError(error instanceof Error ? error.message : "Ocurrio un error inesperado");
+
         } finally {
             setLoading(false);
         }
     }
 
-    const updateProject = async (id: number, project) => {
+    const updateProject = async (id: number, project: ProjectPayload) => {
         try {
             setLoading(true);
             setError(null);
 
             const data = await updateProjectService(id, project)
             return data;
-        } catch (error) {
-            setError(error);
+        } catch (error: unknown) {
+            setError(error instanceof Error ? error.message : "Ocurrio un error inesperado");
         } finally {
             setLoading(false);
         }
@@ -77,8 +78,8 @@ export const useProjects = () => {
 
             const data = await deleteProjectService(id)
             return data;
-        } catch (error) {
-            setError(error);
+        } catch (error: unknown) {
+            setError(error instanceof Error ? error.message : "Ocurrio un error inesperado");
         } finally {
             setLoading(false);
         }
@@ -92,8 +93,8 @@ export const useProjects = () => {
             const data = await getProjectsWithUsers();
 
             setProjects(data);
-        } catch (error) {
-            setError(error);
+        } catch (error: unknown) {
+            setError(error instanceof Error ? error.message : "Ocurrio un error inesperado");
         } finally {
             setLoading(false);
         }
@@ -103,22 +104,21 @@ export const useProjects = () => {
         try {
             const data = await assignUsersToProject(projectId, users);
             return data;
-        } catch (error) {
-            console.error(error);
-            throw error;
+        } catch (error: unknown) {
+            setError(error instanceof Error ? error.message : "Ocurrio un error inesperado");
         }
     };
 
-    const fetchProjectReports = async(projectId)=>{
+    const fetchProjectReports = async (projectId: number) => {
         try {
             setLoading(true);
             setError(null);
 
             const data = await getProjectReports(projectId);
             setReports(data);
-        } catch (error) {
-            setError(error);
-        } finally{
+        } catch (error: unknown) {
+            setError(error instanceof Error ? error.message : "Ocurrio un error inesperado");
+        } finally {
             setLoading(false);
         }
     }

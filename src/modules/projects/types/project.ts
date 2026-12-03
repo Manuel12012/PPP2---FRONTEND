@@ -8,3 +8,9 @@ export interface Project {
     created_at: string;
     updated_at: string;
 }
+
+// Datos que se envían al backend
+export type ProjectPayload = Omit<
+    Project,
+    "id" | "created_at" | "updated_at"
+>;

@@ -1,29 +1,55 @@
-// hooks/useDeveloperProjects.ts
+
 import { useState, useEffect } from "react";
 import { getDeveloperById } from "../../../api/developers.api";
 import { useAuth } from "../../auth/context/AuthContext";
 
+type DeveloperProject = {
+    id: number | string;
+    nombre: string;
+};
+
 export const useDeveloperProjects = () => {
     const { user } = useAuth();
-    const [projects, setProjects] = useState([]);
+
+    const [projects, setProjects] = useState<DeveloperProject[]>([]);
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
-        console.log("user:", user);        // ¿tiene id?
-        console.log("user.id:", user?.id); // ¿es undefined?
-        
-        if (!user?.id) return;
+        const userId = Number(user?.id);
+
+        if (!user?.id || !Number.isInteger(userId) || userId <= 0) {
+            setProjects([]);
+            setLoading(false);
+            return;
+        }
+
+        let mounted = true;
 
         setLoading(true);
-        getDeveloperById(user.id)
-            .then(data => {
-                console.log("data:", data);          // ¿qué devuelve el endpoint?
-                console.log("projects:", data.projects); // ¿viene el array?
-                setProjects(data.projects);
+
+        getDeveloperById(userId)
+            .then((data) => {
+                if (mounted) {
+                    setProjects(data.projects ?? []);
+                }
             })
-            .catch(err => console.error("error:", err))
-            .finally(() => setLoading(false));
-    }, [user]);
+            .catch((err) => {
+                console.error("Error al obtener proyectos:", err);
+
+                if (mounted) {
+                    setProjects([]);
+                }
+            })
+            .finally(() => {
+                if (mounted) {
+                    setLoading(false);
+                }
+            });
+
+        return () => {
+            mounted = false;
+        };
+    }, [user?.id]);
 
     return { projects, loading };
 };

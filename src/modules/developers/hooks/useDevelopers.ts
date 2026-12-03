@@ -6,7 +6,7 @@ export const useDevelopers = () => {
 
     const [developers, setDevelopers] = useState([]);
     const [loading, setLoading] = useState(false);
-    const [error, setError] = useState(null);
+    const [error, setError] = useState<string | null>(null);
     const [statsDeveloper, setStatsDeveloper] = useState();
 
     const fetchDevelopers = async () => {
@@ -17,8 +17,8 @@ export const useDevelopers = () => {
             const data = await getDevelopers();
             setDevelopers(data);
             console.log(data);
-        } catch (error) {
-            setError(error)
+        } catch (error: unknown) {
+            setError(error instanceof Error ? error.message : "Ocurrio un error inesperado");
         } finally {
             setLoading(false)
         }
@@ -31,8 +31,8 @@ export const useDevelopers = () => {
 
             const data = await getStatsDeveloper();
             setStatsDeveloper(data);
-        } catch (error) {
-            setError(error)
+        } catch (error: unknown) {
+            setError(error instanceof Error ? error.message : "Ocurrio un error inesperado");
         } finally {
             setLoading(false)
         }
