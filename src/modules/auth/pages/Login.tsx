@@ -37,11 +37,13 @@ export default function Login() {
 
             const user = await loadUser();
 
-            const role = user?.role?.toLowerCase().trim();
+            const roles = user?.roles?.map(
+                (role) => role.toLowerCase().trim()
+            ) ?? [];
 
-            if (role === "admin") {
+            if (roles.includes("admin")) {
                 navigate("/projects");
-            } else if (role === "developer") {
+            } else if (roles.includes("developer")) {
                 navigate("/projectsDeveloper");
             } else {
                 navigate("/unauthorized");
