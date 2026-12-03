@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Login from "../modules/auth/pages/Login";
 import ProtectedRoute from "./ProtectedRoute";
 import ProjectsPage from "../modules/projects/pages/ProjectsPage";
@@ -18,6 +18,7 @@ export default function AppRouter() {
     return (
         <BrowserRouter>
             <Routes>
+                <Route path="/" element={<Navigate to="/login" replace />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/unauthorized" element={<Unauthorized />} />
                 {/*ADMIN */}
@@ -68,7 +69,7 @@ export default function AppRouter() {
                         path="/reports"
                         element={
                             <ProtectedRoute roles={["admin"]}>
-                                <ReportPage/>
+                                <ReportPage />
                             </ProtectedRoute>
                         }
                     />
