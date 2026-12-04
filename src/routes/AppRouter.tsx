@@ -13,98 +13,105 @@ import { ReportDetailPage } from "../modules/reports/ReportDetailPage";
 import { AdminControlPage } from "../pages/developer/AdminControlPage";
 import GithubCallback from "../pages/developer/GithubCallback";
 import { ReportPage } from "../modules/reports/ReportPage";
+import RecommendationsPage from "../pages/RecommendationsPage";
 
 export default function AppRouter() {
-    return (
-        <BrowserRouter>
-            <Routes>
-                <Route path="/" element={<Navigate to="/login" replace />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/unauthorized" element={<Unauthorized />} />
-                {/*ADMIN */}
-                <Route element={<AppLayout />}>
-                    <Route
-                        path="/projects"
-                        element={
-                            <ProtectedRoute roles={["admin"]}>
-                                <ProjectsPage />
-                            </ProtectedRoute>
-                        }
-                    />
-                    <Route
-                        path="/projects/:id"
-                        element={
-                            <ProtectedRoute roles={["admin"]}>
-                                <ProjectDetailPage />
-                            </ProtectedRoute>
-                        }
-                    />
-                    <Route
-                        path="/developers"
-                        element={
-                            <ProtectedRoute roles={["admin"]}>
-                                <DevelopersPage />
-                            </ProtectedRoute>
-                        }
-                    />
-                    <Route
-                        path="/projects/:id/report/:id"
-                        element={
-                            <ProtectedRoute roles={["admin"]}>
-                                <ReportDetailPage />
-                            </ProtectedRoute>
-                        }
-                    />
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Navigate to="/login" replace />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/unauthorized" element={<Unauthorized />} />
 
-                    <Route
-                        path="/admin"
-                        element={
-                            <ProtectedRoute roles={["admin"]}>
-                                <AdminControlPage />
-                            </ProtectedRoute>
-                        }
-                    />
+        {/* ADMIN */}
+        <Route element={<AppLayout />}>
+          <Route
+            path="/projects"
+            element={
+              <ProtectedRoute roles={["admin"]}>
+                <ProjectsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/projects/:id"
+            element={
+              <ProtectedRoute roles={["admin"]}>
+                <ProjectDetailPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/developers"
+            element={
+              <ProtectedRoute roles={["admin"]}>
+                <DevelopersPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/projects/:id/report/:id"
+            element={
+              <ProtectedRoute roles={["admin"]}>
+                <ReportDetailPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute roles={["admin"]}>
+                <AdminControlPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/reports"
+            element={
+              <ProtectedRoute roles={["admin"]}>
+                <ReportPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/recommendations"
+            element={
+              <ProtectedRoute roles={["admin"]}>
+                <RecommendationsPage />
+              </ProtectedRoute>
+            }
+          />
+        </Route>
 
-                    <Route
-                        path="/reports"
-                        element={
-                            <ProtectedRoute roles={["admin"]}>
-                                <ReportPage />
-                            </ProtectedRoute>
-                        }
-                    />
-
-
-                </Route>
-
-                {/*DEVELOPER */}
-
-                <Route element={<AppLayoutDev />}>
-                    <Route
-                        path="/projectsDeveloper"
-                        element={
-                            <ProtectedRoute roles={["developer"]}>
-                                <ProjectsDeveloperPage />
-                            </ProtectedRoute>
-                        }
-                    />
-                    <Route
-                        path="/projectsDeveloper/:id"
-                        element={
-                            <ProtectedRoute roles={["developer"]}>
-                                <ProjectsDeveloperPageDetail />
-                            </ProtectedRoute>
-                        }
-                    />
-
-                    <Route
-                        path="/github/callback"
-                        element={<GithubCallback />}
-                    />
-
-                </Route>
-
-            </Routes>
-        </BrowserRouter>
-    );
+        {/* DEVELOPER */}
+        <Route element={<AppLayoutDev />}>
+          <Route
+            path="/projectsDeveloper"
+            element={
+              <ProtectedRoute roles={["developer"]}>
+                <ProjectsDeveloperPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/projectsDeveloper/:id"
+            element={
+              <ProtectedRoute roles={["developer"]}>
+                <ProjectsDeveloperPageDetail />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/recommendationsDeveloper"
+            element={
+              <ProtectedRoute roles={["developer"]}>
+                <RecommendationsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="/github/callback" element={<GithubCallback />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
 }

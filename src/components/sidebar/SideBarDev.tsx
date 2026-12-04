@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
@@ -10,6 +9,7 @@ import {
   LogOut,
   Menu,
   X,
+  Sparkles,
 } from "lucide-react";
 import { useAuth } from "../../modules/auth/context/AuthContext";
 import { logoutRequest } from "../../api/auth.api";
@@ -147,7 +147,10 @@ export default function SideBarDev() {
         </div>
 
         {/* Navegación */}
-        <nav className="flex flex-1 flex-col px-3 py-5" aria-label="Navegación principal">
+        <nav
+          className="flex flex-1 flex-col px-3 py-5"
+          aria-label="Navegación principal"
+        >
           <p className="px-3 pb-3 text-[10px] font-bold uppercase tracking-[0.17em] text-slate-400">
             Espacio de trabajo
           </p>
@@ -168,10 +171,45 @@ export default function SideBarDev() {
                 <FolderKanban
                   size={19}
                   strokeWidth={1.9}
-                  className={isActive ? "text-emerald-600" : "text-slate-400 group-hover:text-emerald-600"}
+                  className={
+                    isActive
+                      ? "text-emerald-600"
+                      : "text-slate-400 group-hover:text-emerald-600"
+                  }
                   aria-hidden="true"
                 />
                 <span className="flex-1">Mis proyectos</span>
+                {isActive && (
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+                )}
+              </>
+            )}
+          </NavLink>
+
+          <NavLink
+            to="/recommendationsDeveloper"
+            onClick={() => setMobileOpen(false)}
+            className={({ isActive }) =>
+              `group flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition-colors ${
+                isActive
+                  ? "bg-emerald-50 text-emerald-700"
+                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+              }`
+            }
+          >
+            {({ isActive }) => (
+              <>
+                <Sparkles
+                  size={19}
+                  strokeWidth={1.9}
+                  className={
+                    isActive
+                      ? "text-emerald-600"
+                      : "text-slate-400 group-hover:text-emerald-600"
+                  }
+                  aria-hidden="true"
+                />
+                <span className="flex-1">Recomendaciones IA</span>
                 {isActive && (
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
                 )}
@@ -187,8 +225,12 @@ export default function SideBarDev() {
                   <GitBranch size={17} aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-xs font-bold text-slate-800">Integración GitHub</p>
-                  <p className="text-[11px] text-slate-500">Vincula tu cuenta</p>
+                  <p className="text-xs font-bold text-slate-800">
+                    Integración GitHub
+                  </p>
+                  <p className="text-[11px] text-slate-500">
+                    Vincula tu cuenta
+                  </p>
                 </div>
               </div>
               <button
@@ -202,7 +244,10 @@ export default function SideBarDev() {
                 <ArrowUpRight size={15} aria-hidden="true" />
               </button>
               {githubError && (
-                <p role="alert" className="mt-2 text-xs leading-relaxed text-rose-600">
+                <p
+                  role="alert"
+                  className="mt-2 text-xs leading-relaxed text-rose-600"
+                >
                   {githubError}
                 </p>
               )}
@@ -229,6 +274,3 @@ export default function SideBarDev() {
     </>
   );
 }
-
-
-

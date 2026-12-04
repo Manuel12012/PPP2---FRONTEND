@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   UsersRound,
   X,
+  Sparkles,
 } from "lucide-react";
 import { useAuth } from "../../modules/auth/context/AuthContext";
 import { logoutRequest } from "../../api/auth.api";
@@ -28,6 +29,7 @@ const mainLinks = [
   { to: "/projects", label: "Proyectos", icon: FolderKanban },
   { to: "/developers", label: "Desarrolladores", icon: UsersRound },
   { to: "/reports", label: "Reportes diarios", icon: ClipboardList },
+  { to: "/recommendations", label: "Recomendaciones IA", icon: Sparkles },
   { to: "/incidents", label: "Incidencias", icon: AlertCircle },
 ];
 
